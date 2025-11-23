@@ -16,6 +16,11 @@
         "developer-tools"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/abramcatalyst/php-cli-tools",
+    "support": {
+        "issues": "https://github.com/abramcatalyst/php-cli-tools/issues",
+        "source": "https://github.com/abramcatalyst/php-cli-tools"
+    },
     "require": {
         "php": ">=7.4"
     },
