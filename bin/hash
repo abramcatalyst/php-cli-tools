@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Hash a password using bcrypt
+ * Usage: ./bin/hash [password] [cost]
+ */
+$input = $argv[1] ?? null;
+$cost = isset($argv[2]) ? (int)$argv[2] : 10;
+
+if ($input === null) {
+    fwrite(STDERR, "Usage: hash <password> [cost]\n");
+    fwrite(STDERR, "Example: hash mypassword 12\n");
+    exit(1);
+}
+
+if ($cost < 4 || $cost > 31) {
+    fwrite(STDERR, "Error: Cost must be between 4 and 31\n");
+    exit(1);
+}
+
+$options = ['cost' => $cost];
+$hash = password_hash($input, PASSWORD_BCRYPT, $options);
+
+if ($hash === false) {
+    fwrite(STDERR, "Error: Failed to generate hash\n");
+    exit(1);
+}
+
+echo $hash, PHP_EOL;

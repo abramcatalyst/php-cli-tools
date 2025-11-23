@@ -1,0 +1,42 @@
+{
+    "name": "abramcatalyst/php-cli-tools",
+    "description": "A collection of useful PHP CLI utilities (UUID, Hashing, JWT, Base64, Slugify, Timestamp, Password Generator)",
+    "type": "library",
+    "keywords": [
+        "cli",
+        "tools",
+        "utilities",
+        "uuid",
+        "jwt",
+        "hashing",
+        "base64",
+        "slug",
+        "password",
+        "command-line",
+        "developer-tools"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "CliTools\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/uuid",
+        "bin/hash",
+        "bin/jwt",
+        "bin/timestamp",
+        "bin/base64tool",
+        "bin/slug",
+        "bin/password"
+    ],
+    "config": {
+        "bin-dir": "bin",
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

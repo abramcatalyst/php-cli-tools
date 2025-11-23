@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Base64 encode/decode tool
+ * Usage: ./bin/base64tool [encode|decode] <text>
+ */
+$action = $argv[1] ?? null;
+$text = $argv[2] ?? null;
+
+if ($action === null || $text === null) {
+    fwrite(STDERR, "Usage: base64tool <encode|decode> <text>\n");
+    fwrite(STDERR, "Example: base64tool encode \"Hello World\"\n");
+    fwrite(STDERR, "Example: base64tool decode \"SGVsbG8gV29ybGQ=\"\n");
+    exit(1);
+}
+
+if ($action === "encode") {
+    echo base64_encode($text), PHP_EOL;
+} elseif ($action === "decode") {
+    $decoded = base64_decode($text, true);
+    if ($decoded === false) {
+        fwrite(STDERR, "Error: Invalid base64 string\n");
+        exit(1);
+    }
+    echo $decoded, PHP_EOL;
+} else {
+    fwrite(STDERR, "Error: Action must be 'encode' or 'decode'\n");
+    exit(1);
+}

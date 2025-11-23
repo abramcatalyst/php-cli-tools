@@ -1,0 +1,33 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Convert between timestamps and human-readable dates
+ * Usage: ./bin/timestamp [timestamp|date]
+ */
+$value = $argv[1] ?? null;
+
+if ($value === null) {
+    // No argument provided, show current timestamp and date
+    $now = time();
+    echo "Current timestamp: " . $now . PHP_EOL;
+    echo "Current date: " . date("Y-m-d H:i:s", $now) . PHP_EOL;
+    exit(0);
+}
+
+if (is_numeric($value)) {
+    // Convert timestamp to date
+    $timestamp = (int)$value;
+    if ($timestamp < 0 || $timestamp > PHP_INT_MAX) {
+        fwrite(STDERR, "Error: Invalid timestamp\n");
+        exit(1);
+    }
+    echo date("Y-m-d H:i:s", $timestamp), PHP_EOL;
+} else {
+    // Convert date to timestamp
+    $timestamp = strtotime($value);
+    if ($timestamp === false) {
+        fwrite(STDERR, "Error: Invalid date format\n");
+        exit(1);
+    }
+    echo $timestamp, PHP_EOL;
+}

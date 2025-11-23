@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Generate a JWT token
+ * Usage: ./bin/jwt [payload] [secret]
+ */
+$payload = $argv[1] ?? "{}";
+$secret = $argv[2] ?? "secret";
+
+// Validate JSON payload
+$payloadData = json_decode($payload, true);
+if (json_last_error() !== JSON_ERROR_NONE) {
+    fwrite(STDERR, "Error: Invalid JSON payload - " . json_last_error_msg() . "\n");
+    exit(1);
+}
+
+// Encode header
+$header = [
+    "alg" => "HS256",
+    "typ" => "JWT"
+];
+$headerEncoded = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode(json_encode($header)));
+
+// Encode payload
+$payloadEncoded = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($payload));
+
+// Create signature
+$signature = hash_hmac("sha256", $headerEncoded . "." . $payloadEncoded, $secret, true);
+$signatureEncoded = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($signature));
+
+echo $headerEncoded . "." . $payloadEncoded . "." . $signatureEncoded, PHP_EOL;

@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Convert text to URL-friendly slug
+ * Usage: ./bin/slug <text>
+ */
+$text = $argv[1] ?? null;
+
+if ($text === null) {
+    fwrite(STDERR, "Usage: slug <text>\n");
+    fwrite(STDERR, "Example: slug \"Hello World!\"\n");
+    exit(1);
+}
+
+// Convert to lowercase and replace non-alphanumeric with hyphens
+$slug = strtolower(trim(preg_replace("/[^A-Za-z0-9-]+/", "-", $text), "-"));
+
+// Remove multiple consecutive hyphens
+$slug = preg_replace("/-+/", "-", $slug);
+
+echo $slug, PHP_EOL;
